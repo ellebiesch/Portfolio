@@ -337,7 +337,7 @@
             rel="noopener noreferrer"
             class="prototype-link"
           >
-            See the concept <span class="arrow">→</span>
+            See the concept
           </a>
         </div>
       </div>
@@ -464,7 +464,7 @@
       <div class="container">
         <router-link to="/case-studies/cps" class="next-case-link">
           <div class="next-label">Next case study</div>
-          <div class="next-title"><em>Cargoos CPS</em> <span class="next-arrow">→</span></div>
+          <div class="next-title"><em>Cargoos CPS</em></div>
         </router-link>
       </div>
     </section>

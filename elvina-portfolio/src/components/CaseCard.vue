@@ -21,7 +21,7 @@
         </div>
         <div class="preview-glass">
           <span class="glass-product">{{ product }}</span>
-          <span class="glass-cta">Read case study <span class="arrow">→</span></span>
+          <span class="glass-cta">Read case study</span>
         </div>
       </div>
       <div class="case-body">

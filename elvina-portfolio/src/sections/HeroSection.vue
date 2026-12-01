@@ -18,10 +18,10 @@
       </p>
       <div class="hero-cta">
         <router-link :to="{ path: '/home', hash: '#work' }" class="btn btn-primary">
-          View selected work <span class="arrow">→</span>
+          View selected work
         </router-link>
         <router-link :to="{ path: '/home', hash: '#contact' }" class="btn btn-secondary">
-          Get in touch <span class="arrow">→</span>
+          Get in touch
         </router-link>
       </div>
       <div class="hero-stats">

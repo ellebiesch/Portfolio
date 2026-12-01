@@ -87,7 +87,7 @@
               ← Back to case studies
             </router-link>
             <router-link :to="{ path: '/home', hash: '#contact' }" class="coming-soon-primary">
-              Get in touch <span class="arrow">→</span>
+              Get in touch
             </router-link>
           </div>
         </div>
@@ -479,7 +479,7 @@
       <div class="container">
         <router-link to="/case-studies/truckpedia" class="next-case-link">
           <div class="next-label">Next case study</div>
-          <div class="next-title"><em>Truckpedia</em> <span class="next-arrow">→</span></div>
+          <div class="next-title"><em>Truckpedia</em></div>
         </router-link>
       </div>
     </section>

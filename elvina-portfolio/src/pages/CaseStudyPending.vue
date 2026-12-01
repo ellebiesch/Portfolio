@@ -56,7 +56,7 @@
               of the finished ones instead.
             </p>
             <router-link :to="{ path: '/home', hash: '#work' }" class="coming-soon-cta">
-              Read a finished case study <span class="arrow">→</span>
+              Read a finished case study
             </router-link>
 
             <div class="finished-links">

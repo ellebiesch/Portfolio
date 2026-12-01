@@ -418,7 +418,7 @@
       <div class="container">
         <router-link to="/case-studies/navix" class="next-case-link">
           <div class="next-label">Next case study</div>
-          <div class="next-title"><em>Navix Health</em> <span class="next-arrow">→</span></div>
+          <div class="next-title"><em>Navix Health</em></div>
         </router-link>
       </div>
     </section>

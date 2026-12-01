@@ -4,6 +4,7 @@
     <clients-section />
     <engagement-section />
     <work-section />
+    <revisited-section />
     <about-section />
     <services-section />
     <process-section />
@@ -21,6 +22,7 @@ import AboutSection from '@/sections/AboutSection.vue';
 import ProcessSection from '@/sections/ProcessSection.vue';
 import StrengthsSection from '@/sections/StrengthsSection.vue';
 import WorkSection from '@/sections/WorkSection.vue';
+import RevisitedSection from '@/sections/RevisitedSection.vue';
 import ServicesSection from '@/sections/ServicesSection.vue';
 import TestimonialsSection from '@/sections/TestimonialsSection.vue';
 import CurrentlySection from '@/sections/CurrentlySection.vue';
@@ -35,6 +37,7 @@ export default {
     ProcessSection,
     StrengthsSection,
     WorkSection,
+    RevisitedSection,
     ServicesSection,
     TestimonialsSection,
     CurrentlySection,

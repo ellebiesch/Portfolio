@@ -13,8 +13,8 @@
       <!-- Secondary CTAs from the copy revision — needs a LinkedIn URL and a
            résumé PDF dropped into /public before these go live.
       <div class="footer-links">
-        <a href="LINKEDIN_URL" target="_blank" rel="noopener">View LinkedIn <span class="arrow">→</span></a>
-        <a href="/elvina-garcia-resume.pdf" download>Download résumé <span class="arrow">→</span></a>
+        <a href="LINKEDIN_URL" target="_blank" rel="noopener">View LinkedIn</a>
+        <a href="/elvina-garcia-resume.pdf" download>Download résumé</a>
       </div>
       -->
       <div class="footer-bottom">

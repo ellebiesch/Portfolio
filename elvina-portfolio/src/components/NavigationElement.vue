@@ -10,7 +10,7 @@
         <li><router-link :to="{ path: '/home', hash: '#expertise' }">Expertise</router-link></li>
         <li>
           <router-link :to="{ path: '/home', hash: '#contact' }" class="nav-cta">
-            Get in touch <span class="arrow">→</span>
+            Get in touch
           </router-link>
         </li>
       </ul>

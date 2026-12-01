@@ -472,7 +472,7 @@
       <div class="container">
         <router-link to="/case-studies/atlas" class="next-case-link">
           <div class="next-label">Next case study</div>
-          <div class="next-title"><em> Atlas ATS</em> <span class="next-arrow">→</span></div>
+          <div class="next-title"><em> Atlas ATS</em></div>
         </router-link>
       </div>
     </section>
