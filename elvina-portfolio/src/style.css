@@ -21,9 +21,9 @@
   --accent-soft: #f8a565;
   --accent-glow: #f6d9bf;
   --gold: #c8a572;
-  --display: 'Bricolage Grotesque', sans-serif;
-  --sans: 'Bricolage Grotesque', sans-serif;
-  --mono: 'Bricolage Grotesque', sans-serif;
+  --display: 'DM Sans', sans-serif;
+  --sans: 'DM Sans', sans-serif;
+  --mono: 'DM Sans', sans-serif;
 
   /* Fire branding — the site's one accent gradient. Every stop is capped at
      a luminance that keeps white text at ≥7:1 (WCAG AAA), since the
