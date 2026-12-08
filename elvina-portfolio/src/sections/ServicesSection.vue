@@ -8,12 +8,6 @@
       <div class="service-grid">
         <div v-reveal class="service">
           <div class="service-num">01</div>
-          <div class="service-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="3" y="3" width="18" height="18" rx="3" />
-              <path d="M3 9h18M9 3v18" />
-            </svg>
-          </div>
           <h3 class="service-title">New product areas with <em>too many open questions</em></h3>
           <p class="service-body">
             Give me a dense specification, scattered requirements, or an early product idea, and
@@ -23,12 +17,6 @@
         </div>
         <div v-reveal="90" class="service">
           <div class="service-num">02</div>
-          <div class="service-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-          </div>
           <h3 class="service-title">
             Existing products that have <em>outgrown their structure</em>
           </h3>
@@ -40,12 +28,6 @@
         </div>
         <div v-reveal="180" class="service">
           <div class="service-num">03</div>
-          <div class="service-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M12 2v20M2 12h20" />
-              <circle cx="12" cy="12" r="9" />
-            </svg>
-          </div>
           <h3 class="service-title">Teams that need design to <em>stay close to the build</em></h3>
           <p class="service-body">
             I prepare detailed interactions, component behavior, responsive requirements, and edge
@@ -150,17 +132,6 @@ export default {
   letter-spacing: 0.06em;
   color: var(--accent);
   font-weight: 500;
-}
-.service-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: var(--bg-card);
-  border: 1px solid var(--rule);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent);
 }
 .service-title {
   font-family: var(--display);
