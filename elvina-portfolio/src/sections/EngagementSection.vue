@@ -123,13 +123,14 @@ export default {
 }
 .attr-label {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 13px;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-muted);
+  color: var(--ink-soft);
 }
 .attr-value {
-  font-size: 15px;
+  font-size: 17px;
   color: var(--ink);
   font-weight: 500;
 }

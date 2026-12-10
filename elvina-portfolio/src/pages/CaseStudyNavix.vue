@@ -621,7 +621,7 @@ export default {
    shared .conclusion-quote size (clamp 32–56px) was built for the latter. */
 .case-page--navix .conclusion-quote {
   font-size: clamp(22px, 2.3vw, 27px);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.55;
   max-width: none;
 }

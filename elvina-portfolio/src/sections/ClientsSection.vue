@@ -89,8 +89,9 @@ export default {
 }
 .client-domain {
   font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   position: relative;

@@ -72,7 +72,7 @@ nav .container {
   color: var(--ink);
   text-decoration: none;
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
   transition: color 0.2s;
   position: relative;
 }

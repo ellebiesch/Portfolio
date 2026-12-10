@@ -178,7 +178,7 @@ export default {
 .quote {
   font-family: var(--display);
   font-size: clamp(32px, 4.5vw, 56px);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.25;
   letter-spacing: -0.02em;
   max-width: 1100px;

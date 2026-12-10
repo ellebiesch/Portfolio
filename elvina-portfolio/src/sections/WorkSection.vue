@@ -15,8 +15,7 @@
         <div class="section-label work-range">2021 — 2026</div>
       </div>
 
-      <!-- Bento grid: one featured case across the top, two halves beneath,
-           and Atlas across the bottom. Every card is text-left, visual-right. -->
+      <!-- One case per row, text-left, visual-right. -->
       <div class="bento">
         <router-link
           v-for="(item, i) in cases"
@@ -81,7 +80,7 @@ export default {
         },
         {
           key: 'truckpedia',
-          size: 'half',
+          size: 'featured',
           to: '/case-studies/truckpedia',
           product: 'Truckpedia',
           headline: 'Simplifying dispatch planning for busy teams.',
@@ -90,7 +89,7 @@ export default {
         },
         {
           key: 'cargoos',
-          size: 'half',
+          size: 'featured',
           to: '/case-studies/cps',
           product: 'Cargoos CPS',
           headline: 'A clearer view of driver performance.',
@@ -233,20 +232,20 @@ export default {
 }
 .bento-desc {
   margin-top: 16px;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.55;
   color: var(--ink-soft);
   max-width: 440px;
 }
 .bento-featured .bento-desc {
-  font-size: 18px;
+  font-size: 19px;
 }
 .bento-cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   margin-top: 28px;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--accent);
 }

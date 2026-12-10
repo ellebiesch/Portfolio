@@ -128,12 +128,13 @@ export default {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 16px;
+  padding: 10px 18px;
   background: var(--bg);
   border: 1px solid var(--rule);
   border-radius: 999px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 14px;
+  font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--ink-soft);
   margin-bottom: 48px;
@@ -236,10 +237,11 @@ export default {
 }
 .stat-label {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--ink-muted);
+  color: var(--ink-soft);
   line-height: 1.5;
 }
 
