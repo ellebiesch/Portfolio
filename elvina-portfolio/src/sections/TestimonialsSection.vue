@@ -2,7 +2,7 @@
   <section class="testimonial">
     <div class="container">
       <div v-reveal class="testimonial-label">Testimonials</div>
-      <h2 v-reveal="80" class="testimonial-title">What it's like to <em>work with me</em>.</h2>
+      <h2 v-split class="testimonial-title">What it's like to <em>work with me</em>.</h2>
       <div v-reveal="160" class="carousel">
         <div class="carousel-track">
           <div

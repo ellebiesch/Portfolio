@@ -4,7 +4,7 @@
       <div v-reveal class="process-header">
         <div>
           <div class="about-eyebrow">Process</div>
-          <h2 class="process-title">How I approach the <em>work</em>.</h2>
+          <h2 v-split class="process-title">How I approach the <em>work</em>.</h2>
         </div>
         <p class="process-sub">
           Some problems need research. Some need a workflow mapped on a whiteboard. Others need a

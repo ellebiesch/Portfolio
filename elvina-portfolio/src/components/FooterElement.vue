@@ -2,7 +2,7 @@
   <footer id="contact">
     <div class="container">
       <div v-reveal class="footer-eyebrow">Contact</div>
-      <h2 v-reveal="80" class="footer-cta">Bring me the <em>complicated part</em>.</h2>
+      <h2 v-split class="footer-cta">Bring me the <em>complicated part</em>.</h2>
       <p v-reveal="160" class="footer-sub">
         If you're building complex operational software and need a designer who can get as deep into
         the product logic as the interface, let's talk.

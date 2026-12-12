@@ -4,7 +4,7 @@
       <div class="engagement-grid">
         <div v-reveal class="engagement-head">
           <div class="engagement-eyebrow">Current engagement</div>
-          <h2 class="engagement-title">Primoro</h2>
+          <h2 v-split class="engagement-title">Primoro</h2>
         </div>
         <div v-reveal="120" class="engagement-body">
           <h3 class="engagement-lead">

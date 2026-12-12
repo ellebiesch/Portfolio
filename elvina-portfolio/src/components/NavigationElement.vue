@@ -9,7 +9,7 @@
         <li><router-link :to="{ path: '/home', hash: '#about' }">About</router-link></li>
         <li><router-link :to="{ path: '/home', hash: '#expertise' }">Expertise</router-link></li>
         <li>
-          <router-link :to="{ path: '/home', hash: '#contact' }" class="nav-cta">
+          <router-link :to="{ path: '/home', hash: '#contact' }" v-magnetic="0.25" class="nav-cta">
             Get in touch
           </router-link>
         </li>

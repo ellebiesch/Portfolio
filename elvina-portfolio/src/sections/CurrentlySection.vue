@@ -4,7 +4,7 @@
       <div class="currently-grid">
         <div v-reveal>
           <div class="about-eyebrow">Currently</div>
-          <h2 class="currently-title">Away from the <em>screens</em>.</h2>
+          <h2 v-split class="currently-title">Away from the <em>screens</em>.</h2>
         </div>
         <div class="currently-list">
           <div

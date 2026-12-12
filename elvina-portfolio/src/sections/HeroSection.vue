@@ -1,26 +1,22 @@
 <template>
   <section class="hero">
+    <hero-network :variant="heroVariant" />
     <div class="container">
       <div class="status-pill">Senior Product Designer · Davao, Philippines · UTC+8</div>
-      <h1>
-        Designing the
-        <mark class="hl">unglamorous, mission-critical</mark>
-        parts of SaaS.
+      <h1 v-split="{ delay: 150 }">
+        Every screen is part of a
+        <mark class="hl">bigger system</mark>.
       </h1>
       <p class="hero-sub">
-        Most products look convincing in a demo. The real test starts when different roles need
-        different things from the same workflow, the data does not arrive neatly, and the edge case
-        becomes the everyday case.
-      </p>
-      <p class="hero-note">
-        That is the reality I design for, from product logic through implementation until the
-        product holds up without someone explaining how it was supposed to work.
+        I design around the <span class="sub-hl">people</span>,
+        <span class="sub-hl">permissions</span>, and <span class="sub-hl">decisions</span> that keep
+        complex systems working.
       </p>
       <div class="hero-cta">
-        <router-link :to="{ path: '/home', hash: '#work' }" class="btn btn-primary">
+        <router-link :to="{ path: '/home', hash: '#work' }" v-magnetic class="btn btn-primary">
           View selected work
         </router-link>
-        <router-link :to="{ path: '/home', hash: '#contact' }" class="btn btn-secondary">
+        <router-link :to="{ path: '/home', hash: '#contact' }" v-magnetic class="btn btn-secondary">
           Get in touch
         </router-link>
       </div>
@@ -36,12 +32,22 @@
 </template>
 
 <script>
+import HeroNetwork from '@/components/HeroNetwork.vue';
+
 const COUNT_MS = 1100;
 // Held back until the stats row's own fadeUp (0.4s delay) has started.
 const COUNT_START_MS = 600;
 
 export default {
   name: 'HeroSection',
+  components: { HeroNetwork },
+  computed: {
+    // Preview other backgrounds with ?hero=network or ?hero=grid.
+    heroVariant() {
+      const v = this.$route.query.hero;
+      return ['network', 'grid', 'system'].includes(v) ? v : 'system';
+    },
+  },
   data() {
     return {
       stats: [
@@ -160,12 +166,13 @@ export default {
   max-width: 1200px;
   margin-bottom: 48px;
   font-variation-settings: 'opsz' 96, 'wdth' 90;
-  animation: fadeUp 0.9s ease-out 0.1s both;
 }
 /* Accent rule under the phrase instead of a filled highlight —
    scales with the type and skips descenders. */
 .hero h1 .hl {
-  padding: 0;
+  /* Room under the baseline so the gradient fill covers the g and y descenders. */
+  padding: 0 0 0.3em;
+  margin-bottom: -0.3em;
   font-family: var(--display);
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -181,16 +188,13 @@ export default {
   line-height: 1.5;
   font-weight: 600;
   color: var(--ink);
-  margin-bottom: 20px;
+  margin-bottom: 48px;
+  max-width: 820px;
+  text-wrap: balance;
   animation: fadeUp 1s ease-out 0.2s both;
 }
-/* Supporting paragraph — steps down from the lead so the two read as a pair. */
-.hero-note {
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--ink-soft);
-  margin-bottom: 56px;
-  animation: fadeUp 1.05s ease-out 0.25s both;
+.hero-sub .sub-hl {
+  color: var(--accent);
 }
 .hero-cta {
   display: flex;

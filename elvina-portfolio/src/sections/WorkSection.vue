@@ -4,7 +4,7 @@
       <div v-reveal class="work-header">
         <div class="work-head-main">
           <div class="section-label work-eyebrow">Selected work</div>
-          <h2 class="work-title">
+          <h2 v-split class="work-title">
             A few complicated products I've helped make easier to <em>work with</em>.
           </h2>
           <p class="work-sub">
@@ -22,6 +22,8 @@
           :key="item.product"
           v-reveal="i * 80"
           :to="item.to"
+          v-tilt="1.2"
+          data-cursor-label="View"
           class="bento-card"
           :class="[`bento-${item.size}`, `bento-${item.key}`]"
         >
@@ -35,7 +37,7 @@
             <span class="bento-cta">View project</span>
           </div>
 
-          <div class="bento-visual" aria-hidden="true">
+          <div v-parallax="0.05" class="bento-visual" aria-hidden="true">
             <template v-if="item.before">
               <figure class="shot shot-before">
                 <span class="shot-tag">Before</span>
@@ -279,6 +281,10 @@ export default {
   height: 100%;
   object-fit: cover;
   object-position: top left;
+  transition: scale 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bento-card:hover .shot img {
+  scale: 1.035;
 }
 .bento-card:hover .shot-after,
 .bento-card:hover .shot-single {

@@ -3,7 +3,7 @@
     <div class="container">
       <div v-reveal class="revisited-header">
         <div class="section-label revisited-eyebrow">Other work</div>
-        <h2 class="revisited-title">Mobile apps, <em>revisited</em>.</h2>
+        <h2 v-split class="revisited-title">Mobile apps, <em>revisited</em>.</h2>
         <p class="revisited-sub">
           Independent redesigns of mobile apps I worked on for clients — a chance to rethink a
           familiar product from the original, with what I know now.
@@ -17,6 +17,7 @@
           :key="item.product"
           v-reveal="i * 80"
           :to="item.to || undefined"
+          v-tilt="1.2"
           class="rv-card"
           :class="{ 'rv-card-link': item.to }"
         >

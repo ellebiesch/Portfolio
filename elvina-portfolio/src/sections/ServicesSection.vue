@@ -3,10 +3,10 @@
     <div class="container">
       <div v-reveal class="services-header">
         <div class="section-label services-eyebrow">Expertise</div>
-        <h2 class="services-title">Where I'm most <em>useful</em>.</h2>
+        <h2 v-split class="services-title">Where I'm most <em>useful</em>.</h2>
       </div>
       <div class="service-grid">
-        <div v-reveal class="service">
+        <div v-reveal v-tilt="1.5" class="service">
           <div class="service-num">01</div>
           <h3 class="service-title">New product areas with <em>too many open questions</em></h3>
           <p class="service-body">
@@ -15,7 +15,7 @@
             needs to support.
           </p>
         </div>
-        <div v-reveal="90" class="service">
+        <div v-reveal="90" v-tilt="1.5" class="service">
           <div class="service-num">02</div>
           <h3 class="service-title">
             Existing products that have <em>outgrown their structure</em>
@@ -26,7 +26,7 @@
             again.
           </p>
         </div>
-        <div v-reveal="180" class="service">
+        <div v-reveal="180" v-tilt="1.5" class="service">
           <div class="service-num">03</div>
           <h3 class="service-title">Teams that need design to <em>stay close to the build</em></h3>
           <p class="service-body">

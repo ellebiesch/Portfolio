@@ -1,4 +1,6 @@
 <template>
+    <scroll-progress v-if="!loading" />
+    <cursor-follower v-if="!loading" />
     <navigation-element v-if="!loading" />
     
       <loading-element v-if="loading" />
@@ -11,10 +13,14 @@
 import NavigationElement from '../components/NavigationElement.vue';
 import LoadingElement from '../components/LoadingElement.vue';
 import FooterElement from '../components/FooterElement.vue';
+import ScrollProgress from '../components/ScrollProgress.vue';
+import CursorFollower from '../components/CursorFollower.vue';
 export default {
   components: {
     NavigationElement,
-    FooterElement
+    FooterElement,
+    ScrollProgress,
+    CursorFollower,
   },
   data() {
     return {

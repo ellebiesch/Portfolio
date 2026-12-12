@@ -4,7 +4,7 @@
       <div class="about-grid">
         <div>
           <div class="about-eyebrow">About</div>
-          <h2 class="about-title">Hey, I'm <em>Elvina</em>.</h2>
+          <h2 v-split class="about-title">Hey, I'm <em>Elvina</em>.</h2>
         </div>
         <div class="about-body">
           <p>
