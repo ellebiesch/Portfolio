@@ -67,7 +67,7 @@ export default {
         {
           product: 'Doc Ayn',
           kind: 'Independent redesign concept',
-          desc: 'I’m revisiting the doctor’s view to make it clearer what needs attention first, what the doctor can act on, and what can wait.',
+          desc: 'I revisited the patient home screen to give appointment booking a clear starting point while keeping reminders and health tools easy to find.',
           original: {
             label: 'Original Android app · 1K+ Google Play downloads',
             href: 'https://play.google.com/store/apps/details?id=com.docayn.app',
