@@ -75,11 +75,12 @@ export default {
         },
         {
           before:
-            "Elvina has been an incredible design partner on Primoro. She doesn't just deliver screens, she thinks through the product with you.",
-            highlight: 'The quality of work has consistently exceeded expectations.',
-          initial: 'H',
-          name: 'Harry Leak',
-          role: 'Business Director, Primoro',
+            "She's friendly, hardworking, and really great to work with. She was also the sole designer on our project, and ",
+          highlight: 'she did an excellent job handling everything on her own',
+          after: ", especially back when we didn't have AI tools to help with the design process.",
+          initial: 'K',
+          name: 'Keith Bacalso',
+          role: 'Senior Mobile App Developer, Navix / Guerilla360',
         },
         {
           before:

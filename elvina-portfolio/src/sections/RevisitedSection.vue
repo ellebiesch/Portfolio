@@ -6,13 +6,14 @@
         <h2 v-split class="revisited-title">Mobile apps, <em>revisited</em>.</h2>
       </div>
 
-      <div class="revisited-grid">
+      <div ref="stack" class="revisited-grid">
         <component
           :is="item.to ? 'router-link' : 'article'"
           v-for="(item, i) in items"
           :key="item.product"
           v-reveal="i * 80"
           :to="item.to || undefined"
+          :style="{ '--i': i }"
           v-tilt="1.2"
           class="rv-card"
           :class="{ 'rv-card-link': item.to }"
@@ -54,6 +55,11 @@ import docaynRedesign from '@/assets/revisited/docayn-home.png';
 import fishbaseOriginal from '@/assets/revisited/fishbase-species-detail-original.png';
 import fishbaseRedesign from '@/assets/revisited/fishbase-species-detail.png';
 
+import { prefersReducedMotion } from '@/utils/motion';
+
+// Same stacking as Selected work: only where a whole card fits on screen.
+const STACK_QUERY = '(min-width: 901px) and (min-height: 700px)';
+
 /*
  * To add screenshots: drop the PNGs into src/assets/revisited/, import them
  * here, and set `src` on the matching phone. Portrait phone screens (~9:19.5)
@@ -61,6 +67,45 @@ import fishbaseRedesign from '@/assets/revisited/fishbase-species-detail.png';
  */
 export default {
   name: 'RevisitedSection',
+  mounted() {
+    if (prefersReducedMotion()) return;
+    this.mq = window.matchMedia(STACK_QUERY);
+    this.onScroll = () => {
+      if (this.frame) return;
+      this.frame = requestAnimationFrame(() => {
+        this.frame = null;
+        this.updateStack();
+      });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll, { passive: true });
+    this.updateStack();
+  },
+  beforeUnmount() {
+    if (this.onScroll) {
+      window.removeEventListener('scroll', this.onScroll);
+      window.removeEventListener('resize', this.onScroll);
+    }
+    cancelAnimationFrame(this.frame);
+  },
+  methods: {
+    // As the next card slides up over a pinned card, the pinned one
+    // shrinks back and fades a little (--stack-p goes 0 → 1).
+    updateStack() {
+      const cards = [...this.$refs.stack.children];
+      const vh = window.innerHeight;
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        let p = 0;
+        if (next && this.mq.matches) {
+          const nextTop = parseFloat(getComputedStyle(next).top) || 0;
+          const travel = vh - nextTop;
+          p = Math.min(Math.max((vh - next.getBoundingClientRect().top) / travel, 0), 1);
+        }
+        card.style.setProperty('--stack-p', p.toFixed(3));
+      });
+    },
+  },
   data() {
     return {
       items: [
@@ -142,9 +187,11 @@ export default {
 .revisited-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 56px;
 }
 .rv-card {
+  position: relative;
+  --lift: 0px;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   /* Top-aligned so the eyebrows line up across cards. */
@@ -156,13 +203,34 @@ export default {
   background: var(--bg-card);
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.3s ease, box-shadow 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 -16px 40px -28px rgba(11, 11, 10, 0.22);
+  /* Stacking: shrinks back slightly as the next card covers it. */
+  transform-origin: center top;
+  transform: translateY(var(--lift)) scale(calc(1 - var(--stack-p, 0) * 0.06));
+  transition: border-color 0.3s ease, box-shadow 0.4s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Wash that fades a covered card into the page. */
+.rv-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: var(--bg);
+  opacity: calc(var(--stack-p, 0) * 0.55);
+  pointer-events: none;
+}
+@media (min-width: 901px) and (min-height: 700px) {
+  .rv-card {
+    position: sticky;
+    top: calc(104px + var(--i, 0) * 22px);
+  }
 }
 .rv-card-link:hover,
 .rv-card-link:focus-visible {
   border-color: var(--accent-glow);
   box-shadow: 0 24px 48px -28px rgba(11, 11, 10, 0.25);
-  transform: translateY(-4px);
+  --lift: -4px;
 }
 .rv-text {
   max-width: 520px;
@@ -295,6 +363,9 @@ export default {
 @media (max-width: 900px) {
   .revisited {
     padding: 136px 0 80px;
+  }
+  .revisited-grid {
+    gap: 32px;
   }
   .rv-card {
     grid-template-columns: 1fr;
