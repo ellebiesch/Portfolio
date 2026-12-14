@@ -8,31 +8,26 @@
       <div class="service-grid">
         <div v-reveal v-tilt="1.5" class="service">
           <div class="service-num">01</div>
-          <h3 class="service-title">New product areas with <em>too many open questions</em></h3>
+          <h3 class="service-title">Several roles <em>share the work</em>.</h3>
           <p class="service-body">
-            Give me a dense specification, scattered requirements, or an early product idea, and
-            I'll work out the actors, workflow, states, dependencies, and decisions the interface
-            needs to support.
+            I work out what each person needs to see, what they can change, and where the handoff
+            happens.
           </p>
         </div>
         <div v-reveal="90" v-tilt="1.5" class="service">
           <div class="service-num">02</div>
-          <h3 class="service-title">
-            Existing products that have <em>outgrown their structure</em>
-          </h3>
+          <h3 class="service-title">A product has grown <em>module by module</em>.</h3>
           <p class="service-body">
-            As SaaS products expand, navigation gets crowded, patterns drift, and features stop
-            behaving like parts of the same product. I help teams find the underlying structure
-            again.
+            I find where familiar tasks behave differently and decide with the team which patterns
+            should be shared.
           </p>
         </div>
         <div v-reveal="180" v-tilt="1.5" class="service">
           <div class="service-num">03</div>
-          <h3 class="service-title">Teams that need design to <em>stay close to the build</em></h3>
+          <h3 class="service-title">The requirements leave a <em>decision open</em>.</h3>
           <p class="service-body">
-            I prepare detailed interactions, component behavior, responsive requirements, and edge
-            cases, then review the implementation with engineering and QA. The work isn't finished
-            because the Figma file is tidy.
+            I turn competing interpretations into realistic prototypes the team can try before
+            building.
           </p>
         </div>
       </div>

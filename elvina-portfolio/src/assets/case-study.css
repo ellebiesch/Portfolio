@@ -1162,3 +1162,65 @@
     gap: 16px;
   }
 }
+
+/* ------------------------------------------------------------
+   Layout alignment.
+   Sections used to start at three different left edges: centred
+   narrow prose (.prose-container), a centred 1100px two-column
+   block, and the full container. Everything now starts on the
+   container's left edge; text keeps a readable measure.
+------------------------------------------------------------ */
+.prose-container {
+  max-width: 1320px;
+  padding: 0 32px;
+}
+.prose-container > p,
+.prose-container > ul,
+.section .container > .prose,
+.section .container > .prose-block {
+  max-width: 760px;
+}
+.prose-container > .section-h2 {
+  max-width: 900px;
+}
+.two-col {
+  max-width: none;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+}
+.two-col .prose {
+  max-width: 760px;
+}
+
+/* Outcomes and the closing note break out of the container so the
+   copy inside has room; their inner .container keeps the text on the
+   same left edge as the rest of the page. */
+.outcomes,
+.conclusion {
+  margin-left: calc(50% - 50vw + 24px);
+  margin-right: calc(50% - 50vw + 24px);
+}
+.outcome-stat {
+  font-size: clamp(26px, 2.4vw, 32px);
+}
+.outcomes-grid {
+  gap: 56px 64px;
+}
+
+@media (max-width: 900px) {
+  .prose-container {
+    padding: 0 20px;
+  }
+  .outcomes,
+  .conclusion {
+    margin-left: calc(50% - 50vw + 12px);
+    margin-right: calc(50% - 50vw + 12px);
+  }
+}
+
+/* A prose block nested inside a .container (e.g. Truckpedia's Process)
+   is already on the grid — no second inset or centring. */
+.container > .prose-container {
+  margin: 0;
+  padding: 0;
+}

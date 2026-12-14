@@ -6,11 +6,6 @@
           <div class="about-eyebrow">Process</div>
           <h2 v-split class="process-title">How I approach the <em>work</em>.</h2>
         </div>
-        <p class="process-sub">
-          Some problems need research. Some need a workflow mapped on a whiteboard. Others need a
-          realistic prototype before anyone can see what's wrong. I use enough process to make a
-          sound decision, then keep moving.
-        </p>
       </div>
       <!-- Whole grid, not per step — same 1px-gap-as-rule constraint as the
            client list: fading cells individually shows the rule through. -->
@@ -34,23 +29,23 @@ export default {
       steps: [
         {
           num: '01',
-          title: '<em>Get the real context</em>',
-          body: 'I speak with product, engineering, and the people who understand the day-to-day work. I clarify who does what, where the current process breaks, and what the business actually needs to change.',
+          title: '<em>Start with the task.</em>',
+          body: 'Find out what someone is trying to finish and where the current workflow gets in the way.',
         },
         {
           num: '02',
-          title: '<em>Work out how the product behaves</em>',
-          body: 'For complex products, the screen is the final layer. I map the structure, roles, permissions, states, and dependencies first, along with what should happen when something fails or falls outside the expected flow.',
+          title: '<em>Work out the rules.</em>',
+          body: 'Map permissions, handoffs, and exceptions before settling on the interface.',
         },
         {
           num: '03',
-          title: '<em>Design something the team can challenge</em>',
-          body: 'Once the logic is stable enough, I move into realistic interfaces and prototype the interactions carrying the most risk. This is usually where vague requirements become visible and disagreements become much easier to resolve.',
+          title: '<em>Prototype the uncertain part.</em>',
+          body: 'Use a realistic scenario to make the trade-off visible.',
         },
         {
           num: '04',
-          title: '<em>Stay through implementation</em>',
-          body: "I document the details engineers shouldn't have to guess, review the built experience, and work with engineering and QA to close the remaining gaps. A good Figma file isn't the result. The working product is.",
+          title: '<em>Check what gets built.</em>',
+          body: 'Test the experience across roles and states, including what happens when a request is pending or access is missing.',
         },
       ],
     };
@@ -83,8 +78,6 @@ export default {
 .process-header {
   margin-bottom: 72px;
   display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 96px;
   align-items: end;
 }
 .process-title {

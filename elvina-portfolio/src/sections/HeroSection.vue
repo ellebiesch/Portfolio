@@ -20,9 +20,20 @@
           Get in touch
         </router-link>
       </div>
-      <div class="hero-stats">
-        <div v-for="(stat, i) in stats" :key="stat.label" class="stat">
-          <div class="stat-num">{{ padded(counts[i]) }}</div>
+      <div ref="stats" class="hero-stats">
+        <div v-for="(stat, i) in stats" :key="stat.label" class="stat" @mouseenter="replay(i)">
+          <!-- Odometer: each digit is a reel of 0–9 that rolls to its value. -->
+          <div
+            class="stat-num"
+            :class="{ 'is-rolled': rolled[i], 'no-anim': instant[i] }"
+            :aria-label="String(stat.value)"
+          >
+            <span v-for="(d, pos) in digits(stat.value)" :key="pos" class="digit" aria-hidden="true">
+              <span class="reel" :style="{ '--stop': stopFor(d, pos), '--digit-delay': pos * 90 + 'ms' }">
+                <span v-for="n in 30" :key="n">{{ (n - 1) % 10 }}</span>
+              </span>
+            </span>
+          </div>
           <!-- eslint-disable-next-line vue/no-v-html -->
           <div class="stat-label" v-html="stat.label"></div>
         </div>
@@ -34,9 +45,10 @@
 <script>
 import HeroNetwork from '@/components/HeroNetwork.vue';
 
-const COUNT_MS = 1100;
 // Held back until the stats row's own fadeUp (0.4s delay) has started.
-const COUNT_START_MS = 600;
+const ROLL_START_MS = 600;
+// Matches the .reel transition, so a hover can't restart a roll mid-spin.
+const ROLL_MS = 2000;
 
 export default {
   name: 'HeroSection',
@@ -56,36 +68,65 @@ export default {
         { value: 5, label: 'Industries across<br />B2B SaaS' },
         { value: 3, label: 'Core product surfaces<br />Web · Mobile · AI' },
       ],
-      counts: [0, 0, 0, 0],
-      startTimer: null,
-      frame: null,
+      rolled: [false, false, false, false],
+      instant: [false, false, false, false],
+      busy: [false, false, false, false],
     };
   },
   mounted() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this.counts = this.stats.map((s) => s.value);
+    this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this.reduced) {
+      this.instant = this.stats.map(() => true);
+      this.rolled = this.stats.map(() => true);
       return;
     }
-    this.startTimer = setTimeout(this.runCount, COUNT_START_MS);
+    // Roll when the bar comes into view (on load for most screens).
+    this.io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        this.io.disconnect();
+        this.startTimer = setTimeout(() => {
+          this.rolled = this.stats.map(() => true);
+          this.stats.forEach((_, i) => this.lock(i, ROLL_MS + i * 140));
+        }, ROLL_START_MS);
+      },
+      { threshold: 0.4 }
+    );
+    this.io.observe(this.$refs.stats);
   },
   beforeUnmount() {
     clearTimeout(this.startTimer);
-    cancelAnimationFrame(this.frame);
+    if (this.io) this.io.disconnect();
   },
   methods: {
     // Two digits, so 6 reads as 06 and lines up with 15 in the same row.
-    padded(n) {
-      return String(n).padStart(2, '0');
+    digits(n) {
+      return String(n).padStart(2, '0').split('').map(Number);
     },
-    runCount() {
-      const started = performance.now();
-      const step = (now) => {
-        const t = Math.min((now - started) / COUNT_MS, 1);
-        const eased = 1 - Math.pow(1 - t, 3);
-        this.counts = this.stats.map((s) => Math.round(s.value * eased));
-        if (t < 1) this.frame = requestAnimationFrame(step);
-      };
-      this.frame = requestAnimationFrame(step);
+    // Reel position to stop on. The ones digit spins two full turns and
+    // the tens digit one, like a real odometer.
+    stopFor(d, pos) {
+      return (pos === 0 ? 10 : 20) + d;
+    },
+    lock(i, ms) {
+      this.busy[i] = true;
+      setTimeout(() => (this.busy[i] = false), ms);
+    },
+    // Hovering a stat snaps its reels back to zero and rolls them again.
+    replay(i) {
+      if (this.reduced || !this.rolled[i] || this.busy[i]) return;
+      this.instant[i] = true;
+      this.rolled[i] = false;
+      this.$nextTick(() => {
+        // Two frames: let the browser paint the reset before rolling again.
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            this.instant[i] = false;
+            this.rolled[i] = true;
+            this.lock(i, ROLL_MS);
+          })
+        );
+      });
     },
   },
 };
@@ -208,8 +249,14 @@ export default {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0;
-  border-top: 1px solid var(--rule);
-  padding-top: 40px;
+  /* Floating pill bar, same rounding as the buttons. */
+  padding: 30px 48px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.4);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(74, 69, 62, 0.08);
+  box-shadow: 0 10px 30px -12px rgba(43, 26, 14, 0.18), 0 2px 6px rgba(43, 26, 14, 0.05);
   animation: fadeUp 1.2s ease-out 0.4s both;
 }
 .stat {
@@ -230,8 +277,36 @@ export default {
   margin-bottom: 8px;
   display: flex;
   align-items: baseline;
-  gap: 4px;
+  gap: 0;
   font-variation-settings: 'opsz' 72, 'wdth' 90, 'wght' 500;
+}
+.stat-num .digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.stat-num .reel {
+  display: flex;
+  flex-direction: column;
+  translate: 0 0;
+  transition: translate 1.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stat-delay, 0ms) + var(--digit-delay, 0ms));
+}
+.stat-num .reel > span {
+  height: 1em;
+  line-height: 1;
+}
+.stat-num.is-rolled .reel {
+  translate: 0 calc(var(--stop) * -1em);
+}
+/* Stats land left to right on the first roll; a hover replay starts at once. */
+.stat:nth-child(2) .stat-num { --stat-delay: 140ms; }
+.stat:nth-child(3) .stat-num { --stat-delay: 280ms; }
+.stat:nth-child(4) .stat-num { --stat-delay: 420ms; }
+.stat:hover .stat-num { --stat-delay: 0ms; }
+.stat-num.no-anim .reel {
+  transition: none;
 }
 .stat-num .plus {
   font-family: var(--mono);
@@ -257,12 +332,15 @@ export default {
   .hero-stats {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px 0;
+    /* Two rows do not suit a full pill, so round the corners instead. */
+    padding: 28px 8px;
+    border-radius: 32px;
   }
   .stat:nth-child(2) {
     border-right: none;
   }
   .stat {
-    padding-bottom: 16px;
+    padding: 0 18px 16px;
   }
 }
 </style>

@@ -3,14 +3,7 @@
     <div class="container">
       <div v-reveal class="work-header">
         <div class="work-head-main">
-          <div class="section-label work-eyebrow">Selected work</div>
-          <h2 v-split class="work-title">
-            A few complicated products I've helped make easier to <em>work with</em>.
-          </h2>
-          <p class="work-sub">
-            Clinical documentation, dispatch operations, recruitment pipelines, driver performance,
-            and the systems sitting behind them.
-          </p>
+          <h2 v-split class="work-title">Selected <em>work</em>.</h2>
         </div>
         <div class="section-label work-range">2021 — 2026</div>
       </div>
@@ -30,11 +23,14 @@
           <div class="bento-text">
             <div class="bento-eyebrow">
               <span class="bento-product">{{ item.product }}</span>
+              <span class="bento-role">· {{ item.role }}</span>
               <span v-if="item.status" class="bento-badge">{{ item.status }}</span>
             </div>
             <h3 class="bento-headline">{{ item.headline }}</h3>
             <p class="bento-desc">{{ item.desc }}</p>
-            <span class="bento-cta">View project</span>
+            <span v-if="item.status !== 'Coming soon'" class="bento-cta">
+              Explore the case study
+            </span>
           </div>
 
           <div v-parallax="0.05" class="bento-visual" aria-hidden="true">
@@ -69,14 +65,16 @@ export default {
   name: 'WorkSection',
   data() {
     return {
+      // Order and copy from the December 2026 copy revision.
       cases: [
         {
           key: 'navix',
           size: 'featured',
           to: '/case-studies/navix',
           product: 'Navix Health',
-          headline: 'Redesigning how clinicians document group sessions.',
-          desc: 'A workflow and form redesign that reduces friction, improves note quality, and fits into the realities of a busy clinical day.',
+          role: 'Lead Product Designer',
+          headline: 'Document the group session once.',
+          desc: 'I redesigned Group Notes so clinicians could enter shared session details once and keep each patient’s notes separate.',
           before: navixBefore,
           shot: navixAfter,
         },
@@ -85,8 +83,9 @@ export default {
           size: 'featured',
           to: '/case-studies/truckpedia',
           product: 'Truckpedia',
-          headline: 'Simplifying dispatch planning for busy teams.',
-          desc: 'A clearer, more flexible dispatch calendar that helps teams stay on schedule and in sync.',
+          role: 'UX/UI Designer',
+          headline: 'See where the next load fits before assigning it.',
+          desc: 'Dispatchers had to piece together the wider schedule before assigning a load. I brought unassigned loads and scheduled work into one planning calendar so they could see where a new assignment fit into the day.',
           shot: truckpediaShot,
         },
         {
@@ -94,8 +93,10 @@ export default {
           size: 'featured',
           to: '/case-studies/cps',
           product: 'Cargoos CPS',
-          headline: 'A clearer view of driver performance.',
-          desc: 'A driver score that’s transparent, actionable, and useful for day-to-day operations.',
+          role: 'Product Designer & Strategist',
+          status: 'Beta',
+          headline: 'When a driver’s score changes, show why.',
+          desc: 'I designed three views of the same scoring system. Drivers could see what contributed to their score, carriers could review the trip activity behind it, and admins could investigate anomalies.',
           shot: cpsShot,
         },
         {
@@ -103,9 +104,11 @@ export default {
           size: 'featured',
           to: '/case-studies/atlas',
           product: 'Atlas ATS',
+          role: 'Design Consultant/Freelance',
+          // No write-up yet, so the card shows this badge instead of a CTA.
           status: 'Coming soon',
-          headline: 'Rebuilding an ATS around how recruiters actually work.',
-          desc: 'A legacy applicant tracking system redesigned around the candidate pipeline, with AI-assisted search for executive recruiters.',
+          headline: 'Make candidate information easier to work with.',
+          desc: 'I worked on the redesign of a legacy applicant tracking system for executive search, clarifying how recruiters move between candidate profiles and hiring pipelines as they decide who moves forward.',
           shot: atlasShot,
         },
       ],
@@ -166,7 +169,7 @@ export default {
 .bento {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 56px;
 }
 .bento-card {
   display: grid;
@@ -190,8 +193,8 @@ export default {
 .bento-featured {
   grid-column: span 2;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 48px;
-  padding: 48px;
+  gap: 72px;
+  padding: 64px;
 }
 .bento-half {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -200,9 +203,10 @@ export default {
 
 .bento-eyebrow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 .bento-product {
   font-family: var(--mono);
@@ -233,7 +237,7 @@ export default {
   font-size: clamp(32px, 3.8vw, 52px);
 }
 .bento-desc {
-  margin-top: 16px;
+  margin-top: 24px;
   font-size: 17px;
   line-height: 1.55;
   color: var(--ink-soft);
@@ -242,11 +246,20 @@ export default {
 .bento-featured .bento-desc {
   font-size: 19px;
 }
+.bento-role {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-left: -4px;
+}
 .bento-cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 28px;
+  margin-top: 40px;
   font-size: 17px;
   font-weight: 600;
   color: var(--accent);
@@ -357,7 +370,7 @@ export default {
     gap: 24px;
   }
   .bento {
-    gap: 16px;
+    gap: 32px;
   }
   .bento-card,
   .bento-featured,

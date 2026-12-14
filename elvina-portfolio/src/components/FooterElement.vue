@@ -4,12 +4,15 @@
       <div v-reveal class="footer-eyebrow">Contact</div>
       <h2 v-split class="footer-cta">Bring me the <em>complicated part</em>.</h2>
       <p v-reveal="160" class="footer-sub">
-        If you're building complex operational software and need a designer who can get as deep into
-        the product logic as the interface, let's talk.
+        If you’re building B2B software with multiple roles, messy handoffs, or rules that are hard
+        to explain, I’d like to hear what you’re working on.
       </p>
       <a v-reveal="240" href="mailto:elvinagarcia.design@gmail.com" class="footer-email">
-        <span class="email-text">elvinagarcia.design@gmail.com</span>
+        <span class="email-text">Get in touch →</span>
       </a>
+      <p v-reveal="300" class="footer-where">
+        Based in Davao, Philippines · Open to fully remote opportunities
+      </p>
       <!-- Secondary CTAs from the copy revision — needs a LinkedIn URL and a
            résumé PDF dropped into /public before these go live.
       <div class="footer-links">
@@ -103,6 +106,11 @@ footer .container {
   font-weight: 500;
   /* Never exceed the viewport — the address has no natural break points. */
   max-width: 100%;
+}
+.footer-where {
+  margin-top: 24px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
 }
 .email-text {
   min-width: 0;

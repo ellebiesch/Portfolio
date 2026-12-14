@@ -470,9 +470,9 @@
     <!-- NEXT CASE -->
     <section v-reveal class="next-case">
       <div class="container">
-        <router-link to="/case-studies/atlas" class="next-case-link">
+        <router-link to="/case-studies/truckpedia" class="next-case-link">
           <div class="next-label">Next case study</div>
-          <div class="next-title"><em> Atlas ATS</em></div>
+          <div class="next-title"><em>Truckpedia</em></div>
         </router-link>
       </div>
     </section>

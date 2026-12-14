@@ -2,8 +2,8 @@
   <div class="main-page">
     <hero-section />
     <clients-section />
-    <engagement-section />
     <work-section />
+    <engagement-section />
     <revisited-section />
     <about-section />
     <services-section />

@@ -4,10 +4,6 @@
       <div v-reveal class="revisited-header">
         <div class="section-label revisited-eyebrow">Other work</div>
         <h2 v-split class="revisited-title">Mobile apps, <em>revisited</em>.</h2>
-        <p class="revisited-sub">
-          Independent redesigns of mobile apps I worked on for clients — a chance to rethink a
-          familiar product from the original, with what I know now.
-        </p>
       </div>
 
       <div class="revisited-grid">
@@ -22,11 +18,13 @@
           :class="{ 'rv-card-link': item.to }"
         >
           <div class="rv-text">
-            <div class="rv-product">{{ item.product }}</div>
-            <h3 class="rv-headline">{{ item.headline }}</h3>
+            <div class="rv-product">{{ item.kind }}</div>
+            <h3 class="rv-headline">{{ item.product }}</h3>
             <p class="rv-desc">{{ item.desc }}</p>
+            <a class="rv-original" :href="item.original.href" target="_blank" rel="noopener" @click.stop>
+              {{ item.original.label }} ↗
+            </a>
             <span v-if="item.to" class="rv-cta">View project</span>
-            <span v-else class="rv-soon">Write-up coming soon</span>
           </div>
 
           <!-- Original sits behind and to the left; the redesign is the hero. -->
@@ -51,6 +49,11 @@
 </template>
 
 <script>
+import docaynOriginal from '@/assets/revisited/docayn-home-original.png';
+import docaynRedesign from '@/assets/revisited/docayn-home.png';
+import fishbaseOriginal from '@/assets/revisited/fishbase-species-detail-original.png';
+import fishbaseRedesign from '@/assets/revisited/fishbase-species-detail.png';
+
 /*
  * To add screenshots: drop the PNGs into src/assets/revisited/, import them
  * here, and set `src` on the matching phone. Portrait phone screens (~9:19.5)
@@ -63,22 +66,32 @@ export default {
       items: [
         {
           product: 'Doc Ayn',
-          headline: 'A more focused, efficient mobile workflow for doctors.',
-          desc: 'A doctor-facing app redesign that streamlines daily tasks like reviewing cases, adding notes, and planning next steps.',
+          kind: 'Independent redesign concept',
+          desc: 'I’m revisiting the doctor’s view to make it clearer what needs attention first, what the doctor can act on, and what can wait.',
+          original: {
+            label: 'Original Android app · 1K+ Google Play downloads',
+            href: 'https://play.google.com/store/apps/details?id=com.docayn.app',
+          },
           to: '',
           phones: [
-            { kind: 'original', caption: 'Original design', src: '' },
-            { kind: 'redesign', caption: 'Independent redesign', src: '' },
+            // Home screen, before and after.
+            { kind: 'original', caption: 'Original design', src: docaynOriginal },
+            { kind: 'redesign', caption: 'Independent redesign', src: docaynRedesign },
           ],
         },
         {
           product: 'FishBase Guide',
-          headline: 'A clearer, richer field guide for fish enthusiasts.',
-          desc: 'A mobile guide redesign that makes it easier to identify species, learn key facts, and save favorites for later.',
+          kind: 'Independent redesign concept',
+          desc: 'Finding a species is one thing. Understanding what “size at maturity” means is another. I’m revisiting the species screen so readers can interpret unfamiliar measurements and understand conservation status without relying on colour alone.',
+          original: {
+            label: 'Original Android app · 10K+ Google Play downloads',
+            href: 'https://play.google.com/store/apps/details?id=se.fishbase.qquatics',
+          },
           to: '',
           phones: [
-            { kind: 'original', caption: 'Original design', src: '' },
-            { kind: 'redesign', caption: 'Independent redesign', src: '' },
+            // Species detail screen, before and after.
+            { kind: 'original', caption: 'Original design', src: fishbaseOriginal },
+            { kind: 'redesign', caption: 'Independent redesign', src: fishbaseRedesign },
           ],
         },
       ],
@@ -152,7 +165,7 @@ export default {
   transform: translateY(-4px);
 }
 .rv-text {
-  max-width: 460px;
+  max-width: 520px;
 }
 .rv-product {
   font-family: var(--mono);
@@ -172,11 +185,27 @@ export default {
   color: var(--ink);
   font-variation-settings: 'opsz' 96, 'wdth' 95;
 }
+/* Same size as the Selected work descriptions. */
 .rv-desc {
-  margin-top: 14px;
-  font-size: 16px;
-  line-height: 1.55;
+  margin-top: 20px;
+  font-size: 19px;
+  line-height: 1.6;
   color: var(--ink-soft);
+}
+.rv-original {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.rv-original:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 .rv-cta {
   display: inline-flex;

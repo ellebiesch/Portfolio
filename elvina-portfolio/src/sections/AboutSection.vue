@@ -3,37 +3,19 @@
     <div class="container">
       <div class="about-grid">
         <div>
-          <div class="about-eyebrow">About</div>
+          <div class="about-eyebrow">About me</div>
           <h2 v-split class="about-title">Hey, I'm <em>Elvina</em>.</h2>
         </div>
         <div class="about-body">
           <p>
-            I design software because I believe too many enterprise products ask people to work
-            around the software instead of with it.
+            I’m a senior product designer with an IT background and six years of experience across
+            healthcare, logistics, recruitment, and operational software. I’m usually the person
+            asking what happens one step later: if someone changes an assignment, updates a record,
+            or grants access, who needs to know and what can they do about it?
           </p>
           <p>
-            The people I design for aren't casually browsing. They're clinicians documenting patient
-            care, operations teams coordinating hundreds of moving parts, recruiters making hiring
-            decisions, and dispatchers keeping businesses running. Their software shouldn't add
-            cognitive load, it should remove it. That's where I do my best work: translating messy
-            operational problems into products people can trust under pressure.
+            Outside work, I play drums and badminton and usually have a side quest in mind.
           </p>
-          <p>
-            Over the past six years I've worked across healthcare, logistics, recruitment, and
-            operational SaaS, partnering closely with founders, product managers, and engineers to
-            design products from early concepts through implementation.
-          </p>
-          <p>
-            I ask a lot of <em>why</em>. I challenge requirements when they don't solve the user's
-            problem. I push back on complexity when simpler solutions exist. I'd rather spend two
-            extra hours questioning an idea than spend two years supporting the wrong one.
-          </p>
-          <p>
-            The best software isn't the software people admire. It's the software they stop noticing
-            because it fits naturally into how they already think and work. That's what I'm building
-            toward with every product.
-          </p>
-
         </div>
       </div>
     </div>

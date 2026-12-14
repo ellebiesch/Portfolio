@@ -705,7 +705,7 @@ export default {
    the two don't read as the same component repeated twice in a row. */
 .testimonial-block {
   max-width: 900px;
-  margin: 0 auto;
+  margin: 0;
   padding: 24px 0;
   border-left: 3px solid var(--accent);
   padding-left: 40px;

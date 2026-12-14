@@ -3,43 +3,17 @@
     <div class="container">
       <div class="engagement-grid">
         <div v-reveal class="engagement-head">
-          <div class="engagement-eyebrow">Current engagement</div>
+          <div class="engagement-eyebrow">Product Design Consultant · Current</div>
           <h2 v-split class="engagement-title">Primoro</h2>
         </div>
         <div v-reveal="120" class="engagement-body">
-          <h3 class="engagement-lead">
-            Designing across a growing dental practice operating system.
-          </h3>
           <p>
-            Primoro is a UK dental practice operating system connecting clinical, operational,
-            financial, and administrative work across multiple dental organizations.
+            I design connected dental practice software across tablet, patient mobile, staff mode, the
+            web staff portal, and internal admin tools. My work includes role-based access control
+            (RBAC) and feature access across practices. I challenge requirements, build AI-assisted
+            prototypes, and lead functional and visual QA to check that the product behaves as
+            intended.
           </p>
-          <p>
-            I work with the core product team as a Product Designer on a consulting basis. My scope
-            spans multi-tenant administration, onboarding, finance, telephony, platform
-            configuration, internal operations, and AI-assisted workflows across web, tablet, and
-            mobile.
-          </p>
-          <p>
-            Much of the work is understanding how separate parts of the platform affect one another,
-            before they turn into separate design problems. A decision made during onboarding can
-            change what appears later in configuration, billing, support, or practice-level
-            operations.
-          </p>
-          <div class="engagement-attrs">
-            <div class="engagement-attr">
-              <div class="attr-label">Role</div>
-              <div class="attr-value">Product Designer (Consultant)</div>
-            </div>
-            <div class="engagement-attr">
-              <div class="attr-label">Scope</div>
-              <div class="attr-value">Systems UX · Multi-tenant operations · Healthcare SaaS</div>
-            </div>
-            <div class="engagement-attr">
-              <div class="attr-label">Status</div>
-              <div class="attr-value">Ongoing engagement</div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
