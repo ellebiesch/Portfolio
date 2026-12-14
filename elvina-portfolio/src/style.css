@@ -67,7 +67,10 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes <body> its own scroll container
+     (Vuetify already sets overflow on <html>), which stops position:
+     sticky from pinning to the window. */
+  overflow-x: clip;
 }
 strong,
 b {

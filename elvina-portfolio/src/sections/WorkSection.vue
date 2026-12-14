@@ -8,8 +8,9 @@
         <div class="section-label work-range">2021 — 2026</div>
       </div>
 
-      <!-- One case per row, text-left, visual-right. -->
-      <div class="bento">
+      <!-- One case per row. Cards pin and stack as you scroll; the layout
+           alternates text-left / visual-left. -->
+      <div ref="stack" class="bento">
         <router-link
           v-for="(item, i) in cases"
           :key="item.product"
@@ -19,6 +20,7 @@
           data-cursor-label="View"
           class="bento-card"
           :class="[`bento-${item.size}`, `bento-${item.key}`]"
+          :style="{ '--i': i }"
         >
           <div class="bento-text">
             <div class="bento-eyebrow">
@@ -33,20 +35,30 @@
             </span>
           </div>
 
-          <div v-parallax="0.05" class="bento-visual" aria-hidden="true">
-            <template v-if="item.before">
-              <figure class="shot shot-before">
-                <span class="shot-tag">Before</span>
-                <img :src="item.before" alt="" />
-              </figure>
-              <figure class="shot shot-after">
-                <span class="shot-tag shot-tag-accent">After</span>
+          <!-- Brand gradient panel; screenshots sit in browser frames that
+               bleed off the bottom edge. -->
+          <div class="bento-visual" aria-hidden="true">
+            <div v-parallax="0.04" class="bento-frames">
+              <template v-if="item.before">
+                <figure class="shot shot-before">
+                  <span class="shot-bar"><i></i><i></i><i></i></span>
+                  <span class="shot-tag">Before</span>
+                  <img :src="item.before" alt="" />
+                </figure>
+                <figure class="shot shot-after">
+                  <span class="shot-bar"><i></i><i></i><i></i></span>
+                  <span class="shot-tag shot-tag-accent">After</span>
+                  <img :src="item.shot" alt="" />
+                </figure>
+              </template>
+              <figure v-else-if="item.device === 'phone'" class="shot shot-phone">
                 <img :src="item.shot" alt="" />
               </figure>
-            </template>
-            <figure v-else class="shot shot-single">
-              <img :src="item.shot" alt="" />
-            </figure>
+              <figure v-else class="shot shot-single">
+                <span class="shot-bar"><i></i><i></i><i></i></span>
+                <img :src="item.shot" alt="" />
+              </figure>
+            </div>
           </div>
         </router-link>
       </div>
@@ -61,8 +73,52 @@ import cpsShot from '@/assets/work/cargoos-cps-score-mobile.png';
 import truckpediaShot from '@/assets/work/truckpedia-dispatch-calendar.png';
 import atlasShot from '@/assets/work/atlas-dashboard.png';
 
+import { prefersReducedMotion } from '@/utils/motion';
+
+// Stacking only where a whole card fits under the nav on screen.
+const STACK_QUERY = '(min-width: 901px) and (min-height: 700px)';
+
 export default {
   name: 'WorkSection',
+  mounted() {
+    if (prefersReducedMotion()) return;
+    this.mq = window.matchMedia(STACK_QUERY);
+    this.onScroll = () => {
+      if (this.frame) return;
+      this.frame = requestAnimationFrame(() => {
+        this.frame = null;
+        this.updateStack();
+      });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll, { passive: true });
+    this.updateStack();
+  },
+  beforeUnmount() {
+    if (this.onScroll) {
+      window.removeEventListener('scroll', this.onScroll);
+      window.removeEventListener('resize', this.onScroll);
+    }
+    cancelAnimationFrame(this.frame);
+  },
+  methods: {
+    // As the next card slides up over a pinned card, the pinned one
+    // shrinks back and fades a little (--stack-p goes 0 → 1).
+    updateStack() {
+      const cards = [...this.$refs.stack.children];
+      const vh = window.innerHeight;
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        let p = 0;
+        if (next && this.mq.matches) {
+          const nextTop = parseFloat(getComputedStyle(next).top) || 0;
+          const travel = vh - nextTop;
+          p = Math.min(Math.max((vh - next.getBoundingClientRect().top) / travel, 0), 1);
+        }
+        card.style.setProperty('--stack-p', p.toFixed(3));
+      });
+    },
+  },
   data() {
     return {
       // Order and copy from the December 2026 copy revision.
@@ -95,6 +151,7 @@ export default {
           product: 'Cargoos CPS',
           role: 'Product Designer & Strategist',
           status: 'Beta',
+          device: 'phone',
           headline: 'When a driver’s score changes, show why.',
           desc: 'I designed three views of the same scoring system. Drivers could see what contributed to their score, carriers could review the trip activity behind it, and admins could investigate anomalies.',
           shot: cpsShot,
@@ -172,6 +229,7 @@ export default {
   gap: 56px;
 }
 .bento-card {
+  --lift: 0px;
   display: grid;
   align-items: center;
   gap: 32px;
@@ -182,13 +240,46 @@ export default {
   color: inherit;
   text-decoration: none;
   overflow: hidden;
-  transition: border-color 0.3s ease, box-shadow 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  /* A soft shadow above each card so its edge reads when it slides over
+     the one before it. */
+  box-shadow: 0 -16px 40px -28px rgba(11, 11, 10, 0.22);
+  transform-origin: center top;
+  transform: translateY(var(--lift)) scale(calc(1 - var(--stack-p, 0) * 0.06));
+  transition: border-color 0.3s ease, box-shadow 0.4s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Wash over a card as the next one covers it. */
+.bento-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: var(--bg);
+  opacity: calc(var(--stack-p, 0) * 0.55);
+  pointer-events: none;
 }
 .bento-card:hover,
 .bento-card:focus-visible {
+  --lift: -4px;
   border-color: var(--accent-glow);
   box-shadow: 0 24px 48px -28px rgba(11, 11, 10, 0.25);
-  transform: translateY(-4px);
+}
+
+/* Stacking cards: each one pins a little lower than the last, so a strip
+   of every earlier card stays visible above the current one. */
+@media (min-width: 901px) and (min-height: 700px) {
+  .bento-card {
+    position: sticky;
+    top: calc(104px + var(--i, 0) * 22px);
+  }
+}
+
+/* Alternate sides: visual on the left for every second case. */
+.bento-featured:nth-child(even) {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+.bento-featured:nth-child(even) .bento-visual {
+  order: -1;
 }
 .bento-featured {
   grid-column: span 2;
@@ -269,29 +360,67 @@ export default {
 .bento-visual {
   position: relative;
   display: flex;
-  gap: 16px;
-  height: 100%;
-  min-height: 280px;
+  align-self: stretch;
+  min-height: 420px;
+  padding: 40px;
+  border-radius: 20px;
+  overflow: hidden;
+  /* Brand panel: peach glow warming toward rust in the far corner. */
+  background:
+    radial-gradient(90% 80% at 0% 0%, #fdf1e7 0%, rgba(253, 241, 231, 0) 60%),
+    radial-gradient(70% 70% at 100% 100%, rgba(149, 52, 21, 0.22) 0%, rgba(149, 52, 21, 0) 65%),
+    linear-gradient(135deg, #fbeadd 0%, #f6d9bf 55%, #f0c4a6 100%);
+  box-shadow: inset 0 0 0 1px rgba(149, 52, 21, 0.08);
 }
-.bento-featured .bento-visual {
-  min-height: 340px;
+.bento-frames {
+  display: flex;
+  gap: 16px;
+  flex: 1;
+  align-items: stretch;
 }
 .shot {
   position: relative;
   flex: 1;
   margin: 0;
-  border-radius: 14px;
-  border: 1px solid var(--rule);
+  border-radius: 12px;
+  border: 1px solid rgba(11, 11, 10, 0.08);
   background: var(--bg);
   overflow: hidden;
-  box-shadow: 0 16px 36px -20px rgba(11, 11, 10, 0.3);
+  box-shadow: 0 18px 40px -18px rgba(92, 28, 16, 0.35);
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Browser chrome: three dots and an address pill. */
+.shot-bar {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--rule);
+}
+.shot-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ddd8cf;
+}
+.shot-bar::after {
+  content: '';
+  margin: 0 auto;
+  width: 38%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--bg-soft);
 }
 .shot img {
   position: absolute;
-  inset: 0;
+  inset: 32px 0 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% - 32px);
   object-fit: cover;
   object-position: top left;
   transition: scale 0.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -300,17 +429,19 @@ export default {
   scale: 1.035;
 }
 .bento-card:hover .shot-after,
-.bento-card:hover .shot-single {
+.bento-card:hover .shot-single,
+.bento-card:hover .shot-phone {
   transform: translateY(-6px);
 }
+/* Before/After label sits in the right of the browser bar. */
 .shot-tag {
   position: absolute;
-  z-index: 1;
-  top: 12px;
-  left: 12px;
-  padding: 4px 12px;
+  z-index: 2;
+  top: 5px;
+  right: 10px;
+  padding: 2px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   background: var(--bg-soft);
   border: 1px solid var(--rule);
@@ -321,31 +452,26 @@ export default {
   border-color: var(--accent);
   color: white;
 }
-.shot-before,
-.shot-after {
-  padding-top: 44px;
-}
-.shot-before img,
-.shot-after img {
-  top: 44px;
-  height: calc(100% - 44px);
-}
-.shot-before {
-  background: var(--bg-soft);
-}
 .shot-before img {
   opacity: 0.85;
 }
-/* The phone mockup is tall and narrow — show it whole rather than cropped. */
-.bento-cargoos .shot-single {
+/* The phone mockup is tall and narrow — show it whole, no browser frame. */
+.shot-phone {
   border: none;
   background: none;
   box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
 }
-.bento-cargoos .shot-single img {
+.bento-card:hover .shot-phone img {
+  scale: 1;
+}
+.shot-phone img {
+  inset: 0;
+  height: 100%;
   object-fit: contain;
-  object-position: center top;
-  filter: drop-shadow(0 16px 28px rgba(11, 11, 10, 0.2));
+  object-position: center;
+  filter: drop-shadow(0 16px 28px rgba(92, 28, 16, 0.25));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -380,9 +506,16 @@ export default {
     padding: 28px;
     border-radius: 20px;
   }
+  .bento-featured:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+  .bento-featured:nth-child(even) .bento-visual {
+    order: 0;
+  }
   .bento-visual,
   .bento-featured .bento-visual {
-    min-height: 240px;
+    min-height: 260px;
+    padding: 24px;
   }
 }
 </style>
